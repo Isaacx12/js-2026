@@ -49,20 +49,15 @@
                 tabla1 = "<tr><td>" + oldalak[i] + "</td></tr>";
                 document.getElementById("table").innerHTML += tabla1;
             }
-            console.log(kerulet(a,b))
 
+            let kerulet = 2 * (a+b);
+            k.push(kerulet);
+            console.log(k);
+
+            let terulet = a * b;
+            t.push(terulet);
+            console.log(t);
         }
-
-        function kerulet(a,b)
-        {
-
-            for(let i=0; i<oldalak.length;i++)
-            {
-                k.push(2*(a+b))
-            }
-
-        }
-
     </script>
     
 </body>
