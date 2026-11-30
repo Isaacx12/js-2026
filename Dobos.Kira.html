@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Téglalap</title>
+    <style>
+        table,thead{
+            border: 1px black solid;
+            border-collapse: collapse ;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Téglalap kettő oldalának bekérése</h1>
+
+    <label for="sz1">Kérek egy számot (a):</label>
+    <input type="number" id="sz1">
+    <br><br>
+    <label for="sz2">Kérek még egy számot (b):</label>
+    <input type="number" id="sz2">
+    <br>
+    <button type="button" onclick="teglalap()">Beadás</button>
+<br><br>
+    <table id="table">
+
+        <thead>oldalak:</thead>
+
+    </table>
+
+    <script>
+
+        const oldalak = [];
+        const k = [];
+        const t = [];
+        let tabla1 = " ";
+
+        function teglalap()
+        {
+
+            let a = parseInt(document.getElementById("sz1").value);
+            let b = parseInt(document.getElementById("sz2").value);
+            oldalak.push(a,b);
+            console.log(oldalak);
+
+            for(let i=0; i<oldalak.length; i++)
+            {
+                tabla1 = "<tr><td>" + oldalak[i] + "</td></tr>";
+                document.getElementById("table").innerHTML += tabla1;
+            }
+            console.log(kerulet(a,b))
+
+        }
+
+        function kerulet(a,b)
+        {
+
+            for(let i=0; i<oldalak.length;i++)
+            {
+                k.push(2*(a+b))
+            }
+
+        }
+
+    </script>
+    
+</body>
+</html>
