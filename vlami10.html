@@ -7,13 +7,79 @@
 </head>
 <body>
 
+    <span>A tömbben lévő számok:</span>
+    <div id="szamokTomb"></div>
+    <br>
+    <span>Mennyi a páros?</span>
+    <div id="paros"></div>
+    <br>
+    <span>Mennyi a páratlan?</span>
+    <div id="paratlan"></div>
+    <br>
+    <span>Mi a legnagyobb szám?</span>
+    <div id="legnagyobb"></div>
+    <br>
+    <span>Hányadik helyen van a legnagyobb szám?</span>
+    <div id="hanyadik"></div>
+
 <script>
 
-    const szamok = [1,2,5,6,4,2,15,1222,1956,111,-2,-1,85,1,6,4,15,15,15,15,0,1221];
+    const szamok = [1,2,5,6,4,2,15,1222,1956,111,-2,-3,85,2,6,4,15,15,15,15,0,1221];
+    const paros = [];
+    const paratlan = [];
+
+    for(let i=0;i<szamok.length;i++)
+    {
+
+        if (szamok[i] % 2 === 0) {
+
+            paros.push(szamok[i]);
+            
+        } else {
+
+            paratlan.push(szamok[i]);
+            
+        }
+
+    }
+
+    let legnagyobb = -1;
+    for(let i=0;i<szamok.length;i++)
+    {
+
+        if(szamok[i]>legnagyobb)
+        {
+
+            legnagyobb = szamok[i];
+            document.getElementById("legnagyobb").innerHTML = " "+legnagyobb;
+        }
+
+    }
+
+    let keresettIndex = -1;
+    for(let i=0;i<szamok.length;i++)
+    {
+
+        if(szamok[i] === legnagyobb)
+        {
+            keresettIndex = i;
+            document.getElementById("hanyadik").innerHTML = "a " + i + ". helyen van.";
+            break;
+        }
+
+    }
+
+    document.getElementById("paros").innerHTML = paros.length;
+    document.getElementById("paratlan").innerHTML = paratlan.length;
+    document.getElementById("szamokTomb").innerHTML = szamok;
+    console.log(paros)
+    console.log(paratlan)
 
 </script>
     
 </body>
 </html>
 
-<!-- letrehozunk egy tombot (neve:szamok) -->
+<!-- letrehozunk egy tombot (neve:szamok)
+ valogassuk szet paros es paratlan elemekre
+ a weboldalon jelenitsuk meg hogy hany paros es hany paratlan elem van -->
