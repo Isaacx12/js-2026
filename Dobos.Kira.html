@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Téglalap</title>
     <style>
-        table,thead{
+        table,tr,td,th{
             border: 1px black solid;
             border-collapse: collapse ;
         }
@@ -22,19 +22,24 @@
     <input type="number" id="sz2">
     <br>
     <button type="button" onclick="teglalap()">Beadás</button>
-<br><br>
-    <table id="table">
+    <br><br>
 
-        <thead>oldalak:</thead>
+    <table id="tabla">
+
+    </table>
+    <table id="tabla2">
+
+    </table>
+
+    <table id="tabla3">
 
     </table>
 
     <script>
 
         const oldalak = [];
-        const k = [];
+        const ker = [];
         const t = [];
-        let tabla1 = " ";
 
         function teglalap()
         {
@@ -44,19 +49,17 @@
             oldalak.push(a,b);
             console.log(oldalak);
 
-            for(let i=0; i<oldalak.length; i++)
-            {
-                tabla1 = "<tr><td>" + oldalak[i] + "</td></tr>";
-                document.getElementById("table").innerHTML += tabla1;
-            }
-
             let kerulet = 2 * (a+b);
-            k.push(kerulet);
-            console.log(k);
+            ker.push(kerulet);
+            console.log(ker);
 
             let terulet = a * b;
             t.push(terulet);
             console.log(t);
+
+            document.getElementById("tabla").innerHTML = "<tr><th>Oldalak</th><td>" + oldalak;
+            document.getElementById("tabla2").innerHTML = "<tr><th>Kerület</th><td>" + ker;
+            document.getElementById("tabla3").innerHTML = "<tr><th>Terület</th><td>" + t;
         }
     </script>
     
