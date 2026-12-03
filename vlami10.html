@@ -31,7 +31,7 @@
 
 <script>
 
-    const szamok = [1,2,5,6,4,2,15,1222,1956,111,-2,-3,85,2,6,4,15,15,15,15,0,1221];
+    const szamok = [1,2,5,6,4,2,15,1222,1956,111,-2,-3,85,2,6,4,15,15,15,15,0,1221,32];
     const paros = [];
     const paratlan = [];
     const ketszeres = [];
@@ -48,8 +48,9 @@
             paratlan.push(szamok[i]);
             
         }
-
     }
+    console.log(paros)
+    console.log(paratlan)
 
     let legnagyobb = -1;
     for(let i=0;i<szamok.length;i++)
@@ -81,27 +82,28 @@
     {
          szamok[i] *= 2;
          ketszeres.push(szamok[i]);
-         console.log(szamok[i]);
+         //console.log(szamok[i]);
     }
 
 
-    let sorted = szamok.sort((a,b) => a-b);
-    console.log(sorted);
+    szamok.toSorted((a,b) => a-b);
+    console.log(szamok);
 
-    for(let i=0;i<szamok.length;i++)
+
+    if(szamok.length % 2 === 1)
     {
-        if(szamok.length % 2 === 1)
+        console.log(szamok[Math.floor(szamok.length/2)]);
+    } else
         {
-            console.log(Math.ceil(szamok.length/2));
+            let atlag = (szamok[szamok.length / 2] + szamok[szamok.length / 2 - 1]) /2;
+            console.log(atlag)
         }
-    }
 
     document.getElementById("paros").innerHTML = paros.length;
     document.getElementById("paratlan").innerHTML = paratlan.length;
     document.getElementById("szamokTomb").innerHTML = szamok;
     document.getElementById("ketszeresek").innerHTML = ketszeres;
-    console.log(paros)
-    console.log(paratlan)
+
 
 </script>
     
@@ -115,4 +117,5 @@
  ket megoldas :
     -szamok[i] = szamok[i]*2
     -szamok[i]*=2
- keressuk meg a szamok medianjat-->
+ keressuk meg a szamok medianjat
+ ezeket a szamokat amiket conoleba irattunk ki jelenitsuk meg az oldalon is-->
