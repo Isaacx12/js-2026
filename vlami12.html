@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emberek</title>
+</head>
+<body>
+
+    <h1>Random emberek neve, magassága és súlya</h1>
+
+    <button onclick="magassag()">Magasság gomb</button>
+    <button onclick="suly()">Súly gomb</button>
+    <button onclick="mindenAdat()">Minden Adat gomb</button>
+
+    <script>
+
+        //const adatok = [[165,159,150],[86,60,71],["sanyi", "julcsi", "Marcsi"]];
+        const adatok = [
+                            [165, 64, "Jancsi"],
+                            [153, 50, "Mari"],
+                            [170, 78, "Álmos"],
+                            [156, 89,  "Fanni"],
+                            [169, 70, "Dávid"],
+                            [149, 54, "Andi"],
+                            [176, 92, "Marci"],
+                            [168, 65, "Lilla"],
+                            [150, 53, "Kati"],
+                            [176, 87, "Jani"]
+                        ];
+        console.log(adatok)
+
+        function magassag()
+        {
+            const magassasagTabla = [];
+                for(let i=0;i<adatok.length;i++)
+                {
+                    magassasagTabla.push(adatok[i][0])
+                }
+                console.log(magassasagTabla);
+        }
+
+        function suly()
+        {
+            const sulyTabla = [];
+                for(let i=0;i<adatok.length;i++)
+                {
+                    sulyTabla.push(adatok[i][1])
+                }
+                console.log(sulyTabla);
+        }
+
+        function mindenAdat()
+        {
+            const mindenTabla = [];
+                for(let i=0;i<adatok.length;i++)
+                {
+                    mindenTabla.push(adatok[i][2],adatok[i][0],adatok[i][1])
+                }
+                console.log(mindenTabla);
+        }
+
+        function tablazat(adatok)
+        {
+            let vissza = "<table>"
+                for(let i=0; i<adatok.length;i++)
+                {
+                    vissza += "<tr>";
+
+                        for(let k=0;k<adatok[i];k++)
+                        {
+                            //vissza += "<td>" + adatok[i][k] + "</td>"
+                            vissza += "<td>";
+                            vissza += adatok[i][k];
+                            vissza += "</td>";
+                        }
+                    vissza += "</tr>"
+                }
+            vissza += "</table>"
+            return vissza;
+        }
+
+    </script>
+    
+</body>
+</html>
+
+<!--  
+    keszitsunk egy olyan tombot aminek az elemei szinten tombok
+    emberek adatainak tarolasara szolgal
+     -magassag
+     -súly
+     -név
+    ezekbol csinaljunk 10 embert
+
+    -letrehozunk egy tombot(const adatok = []; => ures tomb. )
+-->
