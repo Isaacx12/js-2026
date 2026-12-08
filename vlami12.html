@@ -60,26 +60,22 @@
                 console.log(mindenTabla);
         }
 
-        function tablazat(adatok)
+        function tablaKeszit(tablaAdatok)
         {
             let vissza = "<table>"
-                for(let i=0; i<adatok.length;i++)
-                {
-                    vissza += "<tr>";
-
-                        for(let k=0;k<adatok[i];k++)
-                        {
-                            //vissza += "<td>" + adatok[i][k] + "</td>"
-                            vissza += "<td>";
-                            vissza += adatok[i][k];
-                            vissza += "</td>";
-                        }
-                    vissza += "</tr>"
-                }
-            vissza += "</table>"
-            return vissza;
+                    for(let i=0; i<tablaAdatok.length;i++)
+                    {
+                        vissza +="<tr>"
+                            for(let k=0; k<tablaAdatok[i].length;k++)
+                            {
+                                vissza +="<td>"
+                                    vissza += tablaAdatok[i][k];
+                                vissza += "</td>"
+                            }
+                        vissza +="</tr>"
+                    }
+            vissza += "</table>";
         }
-
     </script>
     
 </body>
@@ -93,5 +89,6 @@
      -név
     ezekbol csinaljunk 10 embert
 
-    -letrehozunk egy tombot(const adatok = []; => ures tomb. )
+    -letrehozunk egy tombot(const adatok = []; => ures tomb.
+    -keszitsuk el a tablazat keszitot )
 -->
