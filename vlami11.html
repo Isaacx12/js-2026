@@ -55,7 +55,7 @@
                         {
                             //vissza += "<td>" + adatok[i][k] + "</td>"
                             vissza += "<td>";
-                                vissza += adatok[i][k];
+                            vissza += adatok[i][k];
                             vissza += "</td>";
                         }
                     vissza += "</tr>"
@@ -63,6 +63,8 @@
             vissza += "</table>"
             return vissza;
         }
+
+        document.getElementById("tabla").innerHTML = tablazat(adatok);
 
 
 
