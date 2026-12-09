@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emberek</title>
+    <style>
+        table,tr,td{
+            border: solid black 1px;
+            /*border-collapse: collapse;*/
+        }
+    </style>
 </head>
 <body>
 
@@ -12,6 +18,8 @@
     <button onclick="magassag()">Magasság gomb</button>
     <button onclick="suly()">Súly gomb</button>
     <button onclick="mindenAdat()">Minden Adat gomb</button>
+
+    <div id="tablaT"></div>
 
     <script>
 
@@ -35,9 +43,12 @@
             const magassasagTabla = [];
                 for(let i=0;i<adatok.length;i++)
                 {
-                    magassasagTabla.push(adatok[i][0])
+                    magassasagTabla.push([adatok[i][2],adatok[i][0]])
                 }
-                console.log(magassasagTabla);
+                console.log(magassasagTabla)
+            let tablaHtml = tablaKeszit(magassasagTabla);
+            console.log(tablaHtml)
+            document.getElementById("tablaT").innerHTML = tablaHtml;
         }
 
         function suly()
@@ -45,9 +56,11 @@
             const sulyTabla = [];
                 for(let i=0;i<adatok.length;i++)
                 {
-                    sulyTabla.push(adatok[i][1])
+                    sulyTabla.push([adatok[i][2],adatok[i][1]])
                 }
-                console.log(sulyTabla);
+            console.log(sulyTabla);
+            let tablaHtml = tablaKeszit(sulyTabla);
+             document.getElementById("tablaT").innerHTML = tablaHtml;
         }
 
         function mindenAdat()
@@ -55,17 +68,21 @@
             const mindenTabla = [];
                 for(let i=0;i<adatok.length;i++)
                 {
-                    mindenTabla.push(adatok[i][2],adatok[i][0],adatok[i][1])
+                    mindenTabla.push([adatok[i][2],adatok[i][0],adatok[i][1]])
                 }
-                console.log(mindenTabla);
+            console.log(mindenTabla);
+            let tablaHtml = tablaKeszit(mindenTabla);
+            document.getElementById("tablaT").innerHTML = tablaHtml;
         }
 
         function tablaKeszit(tablaAdatok)
         {
+            console.log(tablaAdatok)
             let vissza = "<table>"
                     for(let i=0; i<tablaAdatok.length;i++)
                     {
                         vissza +="<tr>"
+                            console.log(tablaAdatok[i])
                             for(let k=0; k<tablaAdatok[i].length;k++)
                             {
                                 vissza +="<td>"
@@ -75,6 +92,7 @@
                         vissza +="</tr>"
                     }
             vissza += "</table>";
+            return vissza;
         }
     </script>
     
