@@ -13,12 +13,12 @@
     <div class="buttons">
         <button onclick="szinek('primary')" type="button" class="btn btn-primary">Primary</button>
         <button onclick="szinek('secondary')" type="button" class="btn btn-secondary">Secondary</button>
-        <button type="button" class="btn btn-success">Success</button>
-        <button type="button" class="btn btn-danger">Danger</button>
-        <button type="button" class="btn btn-warning">Warning</button>
-        <button type="button" class="btn btn-info">Info</button>
-        <button type="button" class="btn btn-light">Light</button>
-        <button type="button" class="btn btn-dark">Dark</button>
+        <button onclick="szinek('success')" type="button" class="btn btn-success">Success</button>
+        <button onclick="szinek('danger')" type="button" class="btn btn-danger">Danger</button>
+        <button onclick="szinek('warning')" type="button" class="btn btn-warning">Warning</button>
+        <button onclick="szinek('info')" type="button" class="btn btn-info">Info</button>
+        <button onclick="szinek('light')" type="button" class="btn btn-light">Light</button>
+        <button onclick="szinek('dark')" type="button" class="btn btn-dark">Dark</button>
     </div>
     <br>
     <button onclick="magassag()" class="btn btn-outline-info">Magasság gomb</button>
@@ -101,14 +101,15 @@
             return vissza;
         }
 
+        let elozoSzin = "";
+
         function szinek(szin)
         {
-            console.log(szin)
 
             let valami = document.getElementById("tablaSzines");
+            valami.classList.remove("table-" + elozoSzin);
             valami.classList.add("table-" + szin);
-            console.log(valami);
-            valami.classList.add("table-" + szin);
+            elozoSzin = szin
             
         }
     </script>
