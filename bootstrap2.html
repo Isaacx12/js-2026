@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+<body>
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-4">
+                <label for="a1">a<sub>1</sub></label>
+            </div>
+            <div class="col-8">
+                <input class="form-control" type="text" id="a1">
+            </div>
+            <div class="col-4">
+                <label for="q">q</label>
+            </div>
+            <div class="col-8">
+                <input class="form-control" type="text" id="q">
+            </div>
+
+            <div class="col-1">
+                <button type="button" class="btn btn-primary" onclick="teszt()">gomb</button>
+            </div>
+            
+        </div>
+
+        <div class="row">
+
+            <div class="col-12">
+                <h2>Eredmények</h2>
+            </div>
+
+            <div class="col-3">
+                <h3>Első 5 elem</h3>
+                    <ol id="elso5">
+                        
+                    </ol>
+            </div>
+
+            <div class="col-3">
+                <h3></h3>
+            </div>
+
+            <div class="col-3">
+                <h3></h3>
+            </div>
+
+            <div class="col-3">
+                <h3></h3>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        
+        function teszt()
+        {
+            //console.log("szia");
+            const tomb = [];
+
+            let sz1 = parseInt(document.getElementById("a1").value)
+            let sz2 = parseInt(document.getElementById("q").value)
+            //console.log(szam1,szam2)
+            tomb.push(sz2);
+            //console.log(tomb);
+
+            for(let i=0;i<4;i++)
+            {
+                tomb.push(tomb[i]*sz2)
+            }
+            console.log(tomb);
+        }
+        
+    </script>
+    
+</body>
+</html>
+
+<!-- 
+    urlap amiben 2 szamot kell bekerni + bootstrap
+
+-->
